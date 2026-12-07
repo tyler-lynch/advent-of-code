@@ -42,8 +42,9 @@ In `<year>/day<DD>/solution.py`:
 
 - Put the example input in the `EXAMPLE` string, between `"""\` and `"""`. Keep it exact,
   including leading spaces and blank lines. End it with a newline.
-- Replace the `0` in `test_part1` with the expected answer. Leave `test_part2` as it is: Part 2
-  is only visible after the user solves Part 1 while logged in.
+- Replace the `0` in `assert Day(EXAMPLE).part1() == 0` with the expected answer. Leave
+  `EXAMPLE_2` and `test_part2` as they are: Part 2 is only visible after the user solves Part 1
+  while logged in.
 
 Some puzzles give several small examples, or examples whose whitespace matters (grids, ASCII
 art). If the example is unclear, or if the fetch result might have changed the whitespace, tell

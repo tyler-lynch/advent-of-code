@@ -23,7 +23,8 @@ if [ ! -x .venv/bin/python ]; then
 fi
 .venv/bin/python -m pip install -q --upgrade pip
 .venv/bin/python -m pip install -q -r requirements.txt
-echo "Installed requirements into .venv"
+.venv/bin/python -m pip install -q -e .
+echo "Installed requirements and the aoc package into .venv"
 
 # Put the VS Code 'code' command on PATH (macOS), if it is not there yet.
 vscode_bin="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"

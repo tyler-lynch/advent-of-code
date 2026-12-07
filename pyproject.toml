@@ -1,0 +1,22 @@
+[project]
+name = "aoc"
+version = "0.1.0"
+description = "Python solutions for Advent of Code"
+requires-python = ">=3.14"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["aoc"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+python_files = ["solution.py", "optimized.py"]
+norecursedirs = [".venv", "template"]
+
+[tool.pyright]
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

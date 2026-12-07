@@ -1,32 +1,30 @@
-from pathlib import Path
-
-HERE = Path(__file__).parent
+from aoc import Solution
 
 EXAMPLE = """\
 """
 
-
-def parse(text: str):
-    return text.strip().splitlines()
-
-
-def part1(data) -> int:
-    return 0
+# Replace this if Part 2 gives a different example.
+EXAMPLE_2 = EXAMPLE
 
 
-def part2(data) -> int:
-    return 0
+class Day(Solution[list[str]]):
+    def parse(self, text: str) -> list[str]:
+        return text.strip().splitlines()
+
+    def part1(self) -> int:
+        return 0
+
+    def part2(self) -> int:
+        return 0
 
 
 def test_part1():
-    assert part1(parse(EXAMPLE)) == 0
+    assert Day(EXAMPLE).part1() == 0
 
 
 def test_part2():
-    assert part2(parse(EXAMPLE)) == 0
+    assert Day(EXAMPLE_2).part2() == 0
 
 
 if __name__ == "__main__":
-    data = parse((HERE / "input.txt").read_text())
-    print("Part 1:", part1(data))
-    print("Part 2:", part2(data))
+    Day.main()
