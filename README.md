@@ -1,34 +1,42 @@
 # Advent of Code
 
-Python solutions for [Advent of Code](https://adventofcode.com/).
+Overengineered python scaffolding and my solutions for [Advent of Code](https://adventofcode.com/).
 
 ## Setup
 
 Requires macOS, Python 3.14 and VS Code.
 
 ```sh
-./setup.sh   # creates .venv, installs dependencies and VS Code extensions
+./setup.sh
 code .
 ```
 
 ## Layout
 
 ```
-<year>/day<DD>/solution.py   EXAMPLE, parse, part1, part2 and the example tests
-<year>/day<DD>/input.txt     puzzle input (ignored by git)
-template/                    copied for each new day
-tools/vscode-aoc/            extension that opens puzzles in VS Code
-.claude/skills/aoc/          the /aoc skill
+<year>/day<DD>/solution.py   Day class and example tests
+<year>/day<DD>/optimized.py  optimal solution, from /aoc-optimize
+<year>/day<DD>/input.txt     puzzle input (not in git)
+aoc/                         shared classes, incl. the Solution base class
+template/                    starting code for each day
+tools/vscode-aoc/            opens puzzles in VS Code
+.claude/skills/              /aoc, /aoc-review, /aoc-optimize
 ```
 
-## Workflow
+## Workflow with Claude Code
 
-1. Run `/aoc [day] [year]` in Claude Code. It creates or reopens the day and opens the code
-   and puzzle in VS Code.
-2. Paste the puzzle input into `input.txt`.
-3. Write `parse` and `part1`. Run the tests with **Cmd+Shift+B**.
-4. Run on the input with **F5**. Submit the answer on the puzzle page.
-5. Add the Part 2 example and answer to `EXAMPLE` and `test_part2`, then repeat 3–4 for `part2`.
+1. `/aoc [day] [year]`: set up or reopen a day.
+2. Paste the input into `input.txt`.
+3. Write `parse` and `part1`. Test with **Cmd+Shift+B**.
+4. Run with **F5** and submit the answer.
+5. Add the Part 2 example answer, then repeat 3–4 for `part2`.
+6. `/aoc-review`: OOP feedback.
+7. `/aoc-optimize`: Big O and concepts for the optimal solution.
 
-Without Claude Code: `python new_day.py <day> [year]`, `pytest <year>/day<DD>`,
-`python <year>/day<DD>/solution.py`.
+## Workflow without Claude Code
+
+1. `.venv/bin/python new_day.py <day> [year]`: create the day folder.
+2. Paste the example, its answer and the input into the day's files.
+3. Write `parse` and `part1`. Test with `.venv/bin/pytest <year>/day<DD>`.
+4. Run with `.venv/bin/python <year>/day<DD>/solution.py` and submit the answer.
+5. Add the Part 2 example answer, then repeat 3–4 for `part2`.
