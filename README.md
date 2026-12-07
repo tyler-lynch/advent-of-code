@@ -18,12 +18,12 @@ code .
 <year>/day<DD>/input.txt     puzzle input (ignored by git)
 template/                    copied for each new day
 tools/vscode-aoc/            extension that opens puzzles in VS Code
-.claude/skills/new-day/      the /new-day skill
+.claude/skills/aoc/          the /aoc skill
 ```
 
 ## Workflow
 
-1. Run `/new-day [day] [year]` in Claude Code. It creates or reopens the day and opens the code
+1. Run `/aoc [day] [year]` in Claude Code. It creates or reopens the day and opens the code
    and puzzle in VS Code.
 2. Paste the puzzle input into `input.txt`.
 3. Write `parse` and `part1`. Run the tests with **Cmd+Shift+B**.

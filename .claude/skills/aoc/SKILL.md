@@ -1,6 +1,6 @@
 ---
-name: new-day
-description: Set up or reopen an Advent of Code day in this repo. For a new day it creates the day folder from the template and fills the example input and Part 1 expected answer into solution.py. For a day that already exists it leaves the code alone. In both cases it opens VS Code on the repo with the day's files and the puzzle in the Integrated Browser. Use when the user says "/new-day", "set up day 7", "start today's puzzle", "reopen day 3", "open day 3 again", "get me back into yesterday's puzzle", or similar.
+name: aoc
+description: Set up or reopen an Advent of Code day in this repo. For a new day it creates the day folder from the template and fills the example input and Part 1 expected answer into solution.py. For a day that already exists it leaves the code alone. In both cases it opens VS Code on the repo with the day's files and the puzzle in the Integrated Browser. Use when the user says "/aoc", "set up day 7", "start today's puzzle", "reopen day 3", "open day 3 again", "get me back into yesterday's puzzle", or similar.
 argument-hint: "[day] [year]"
 ---
 
@@ -11,7 +11,7 @@ describe an approach to the puzzle. Only do the setup below.
 
 ## 1. Pick the day and year
 
-- Use the arguments if given: `/new-day 7` or `/new-day 7 2025`.
+- Use the arguments if given: `/aoc 7` or `/aoc 7 2025`.
 - With no arguments, use today's date in US Eastern time, because puzzles unlock at midnight
   Eastern: `TZ=America/New_York date +"%Y %m %d"`. If the month is not December, ask the user
   which day and year they want.
