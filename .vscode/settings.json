@@ -12,5 +12,11 @@
   },
   "workbench.externalUriOpeners": {
     "https://adventofcode.com": "workbench.integratedBrowser"
+  },
+  "chat.disableAIFeatures": false,
+  "editor.quickSuggestions": {
+    "other": "offWhenInlineCompletions",
+    "comments": "off",
+    "strings": "off"
   }
 }
