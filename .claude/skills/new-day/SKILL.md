@@ -1,10 +1,10 @@
 ---
 name: new-day
-description: Set up a new Advent of Code day in this repo. Creates the day folder from the template, fetches the public puzzle page, and fills the example input and Part 1 expected answer into solution.py. Use when the user says "/new-day", "set up day 7", "start today's puzzle", or similar.
+description: Set up or reopen an Advent of Code day in this repo. For a new day it creates the day folder from the template and fills the example input and Part 1 expected answer into solution.py. For a day that already exists it leaves the code alone. In both cases it opens VS Code on the repo with the day's files and the puzzle in the Integrated Browser. Use when the user says "/new-day", "set up day 7", "start today's puzzle", "reopen day 3", "open day 3 again", "get me back into yesterday's puzzle", or similar.
 argument-hint: "[day] [year]"
 ---
 
-# Set up a new Advent of Code day
+# Set up or reopen an Advent of Code day
 
 The user solves the puzzles themselves. Do not write or suggest any solution code, and do not
 describe an approach to the puzzle. Only do the setup below.
@@ -18,15 +18,20 @@ describe an approach to the puzzle. Only do the setup below.
 - Do not set up a puzzle date that is in the future in US Eastern time. Tell the user when it
   unlocks.
 
-## 2. Create the folder
+## 2. Create the folder, or find the existing one
 
-From the repo root:
+Check the disk, not the conversation. Even in a resumed session that set this day up before,
+the user may have changed or deleted files since.
+
+If `<year>/day<DD>/` does not exist, create it from the repo root:
 
 ```sh
 .venv/bin/python new_day.py <day> <year>
 ```
 
-If it reports that the folder already exists, stop and tell the user. Do not overwrite their work.
+If it already exists, do not run `new_day.py` and do not change `solution.py` or `input.txt`.
+The only exception: if `EXAMPLE` in `solution.py` is still empty (the line after
+`EXAMPLE = """\` is `"""`), do step 3 to fill it in. Otherwise skip step 3 and go to step 4.
 
 ## 3. Fill in the example
 
@@ -49,7 +54,7 @@ keep the folder and tell the user to fill in the example manually.
 
 ## 4. Open the editor and the puzzle
 
-Open the repo as the VS Code workspace, with the new day's files. Use the repo's absolute path,
+Open the repo as the VS Code workspace, with the day's files. Use the repo's absolute path,
 so this works from any directory. If the repo is already open in a window, VS Code reuses that
 window.
 
@@ -61,20 +66,28 @@ code "$root" "$root/<year>/day<DD>/solution.py" "$root/<year>/day<DD>/input.txt"
 If `code` is not found, use `open -a "Visual Studio Code" "$root"` and tell the user to run
 `./setup.sh`.
 
-Then open the puzzle in the user's default browser, where they are logged in and can get the
-input and submit answers:
+Then open the puzzle in VS Code's Integrated Browser, beside the code. The repo's AoC Helper
+extension (`tools/vscode-aoc/`) handles this link. Install it first if it is missing:
 
 ```sh
-open "https://adventofcode.com/<year>/day/<day>"
+code --list-extensions | grep -qx local.aoc-helper || python3 "$root/tools/vscode-aoc/install.py"
+open "vscode://local.aoc-helper/puzzle?year=<year>&day=<day>"
 ```
+
+Run the `open` command after the `code` command, so the link goes to the repo's window. If VS Code
+was closed, `code` starts it first. If the user says the puzzle tab did not appear, run the
+`open` command again. Do not open the puzzle in the user's default browser.
 
 ## 5. Report
 
 Tell the user, in a few lines:
 
-- the folder that was created
+- the folder, and whether it was created now or already existed. For an existing day, say that
+  its files were not changed, or that only the empty example was filled in.
 - the puzzle link: `https://adventofcode.com/<year>/day/<day>`
-- to paste their input from `https://adventofcode.com/<year>/day/<day>/input` into
-  `<year>/day<DD>/input.txt`, which is open in VS Code. The skill cannot download it, because the input needs the user's
-  login.
-- in VS Code: Cmd+Shift+B tests against the example, F5 runs (and debugs) on the input
+- if `input.txt` is empty: to paste their input from
+  `https://adventofcode.com/<year>/day/<day>/input` into `<year>/day<DD>/input.txt`, which is
+  open in VS Code. The skill cannot download it, because the input needs the user's login.
+- that the puzzle is open in the Integrated Browser beside the code. The first time, they log in
+  to Advent of Code there, and the login is kept.
+- in VS Code: Cmd+Shift+B tests against the example, and F5 runs on the input in the debugger.

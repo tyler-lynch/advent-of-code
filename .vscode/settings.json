@@ -3,9 +3,14 @@
   "python.terminal.activateEnvironment": true,
   "python.testing.pytestEnabled": true,
   "python.testing.unittestEnabled": false,
-  "python.testing.pytestArgs": ["."],
+  "python.testing.pytestArgs": [
+    "."
+  ],
   "files.exclude": {
     "**/__pycache__": true,
     ".pytest_cache": true
+  },
+  "workbench.externalUriOpeners": {
+    "https://adventofcode.com": "workbench.integratedBrowser"
   }
 }

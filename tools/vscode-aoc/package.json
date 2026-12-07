@@ -1,0 +1,11 @@
+{
+  "name": "aoc-helper",
+  "displayName": "AoC Helper",
+  "description": "Opens Advent of Code puzzles in the VS Code Integrated Browser from a vscode:// link.",
+  "publisher": "local",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.149.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onUri"],
+  "contributes": {}
+}

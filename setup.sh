@@ -42,6 +42,8 @@ if command -v code >/dev/null || [ -x "$HOME/.local/bin/code" ]; then
   "$code_cmd" --install-extension ms-python.python >/dev/null
   "$code_cmd" --install-extension ms-python.debugpy >/dev/null
   echo "VS Code Python extensions installed"
+  python3 tools/vscode-aoc/install.py >/dev/null 2>&1
+  echo "AoC Helper extension installed (opens puzzles in the Integrated Browser)"
 else
   echo "VS Code not found. Install it from https://code.visualstudio.com/ and run this again."
 fi
