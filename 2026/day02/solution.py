@@ -1,18 +1,28 @@
 from aoc import Solution
 
-EXAMPLE = """
+EXAMPLE = """\
 obbvb
 """
 
 # Replace this if Part 2 gives a different example.
-EXAMPLE_2 = EXAMPLE
+EXAMPLE_2_1 = """\
+vrvbvg
+"""
+
+EXAMPLE_2_2 = """\
+groovyyoyo
+"""
+
+EXAMPLE_2_3 = """\
+roygbvroygbvroygbv
+"""
 
 
 class Day(Solution[list[str]]):
     def parse(self, text: str) -> list[str]:
         return text.strip().splitlines()
 
-    def part1(self) -> int:
+    def part1(self, data=None) -> int:
 
         # Create a linked list r -> o -> y -> g -> b -> v
         colors = "roygbv"
@@ -25,7 +35,7 @@ class Day(Solution[list[str]]):
         # Count each step we take.
         steps = 0
         current = 'r'
-        for color in self.data[0]:
+        for color in (data or self.data[0]):
             while True:
                 current = linked_list[current]
                 steps += 1
@@ -35,8 +45,12 @@ class Day(Solution[list[str]]):
         return steps
     
     def part2(self) -> int:
-        
-        return 0
+        # To maximize the number of steps, we need to prioritize round trips (same color steps),
+        # then the furthest possible color. We need to group by color and then sort those groups in the priority
+        # of r, v, b, y, g, o.
+        sorted_colors = sorted(self.data[0], key=lambda c: "rvbgyo".index(c))
+
+        return self.part1(sorted_colors)
 
 
 def test_part1():
@@ -44,7 +58,11 @@ def test_part1():
 
 
 def test_part2():
-    assert Day(EXAMPLE_2).part2() == 0
+    assert Day(EXAMPLE_2_1).part2() == 33
+    assert Day(EXAMPLE_2_2).part2() == 55
+    assert Day(EXAMPLE_2_3).part2() == 103
+
+
 
 
 if __name__ == "__main__":
